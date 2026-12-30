@@ -60,6 +60,11 @@ figcaption{position:absolute;left:0;bottom:0;right:0;padding:34px 14px 11px;font
 .gold{background:var(--gold);color:#0A0A0E;border-color:var(--gold)}
 .end{padding-bottom:44px}
 .end .btn{margin-top:12px}
+.rv{display:flex;gap:12px;margin:18px -22px 14px;padding:0 22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 22px;scrollbar-width:none}
+.rv::-webkit-scrollbar{display:none}
+.rv article{flex:0 0 86%;scroll-snap-align:start;display:flex;flex-direction:column;padding:14px 14px 18px;border-radius:14px;background:var(--card)}
+.rv img{height:auto;border-radius:10px}.rv p{margin:16px 0 18px;font-size:17px;line-height:1.6}.rv b{margin-top:auto;font-weight:700}.rv small{color:var(--dim);font-size:15px}
+.way{padding-bottom:0}.map{display:block;width:100%;border-radius:12px;margin-bottom:18px}
 .bar{position:fixed;z-index:9;left:0;right:0;bottom:0;background:#0A0A0E;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .bar div{display:grid;grid-template-columns:1fr 1.8fr;gap:10px}
 [hidden]{display:none!important}
@@ -87,7 +92,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <body>
 <main>
 <header class="hero">
-  <video src="hero.mp4" poster="hero.jpg" autoplay muted loop playsinline aria-label="미트 수업 장면"></video>
+  <video src="hero.mp4?3" poster="hero.jpg?3" autoplay muted loop playsinline aria-label="줄지어 품새 기본동작을 하는 회원들의 뒷모습"></video>
   <img class="logo" src="logo.svg" alt="태권도장 범">
   <div>
     <h1><b>10회 3만원</b>으로<br>시작하세요!!</h1>
@@ -131,7 +136,13 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 
 <section>
   <h2>다녀본 분들의 이야기</h2>
-  <p style="margin-bottom:16px">직접 다녀본 분들이 네이버에 남긴 리뷰입니다.</p>
+  <p>칠곡관을 다녀본 분들이 네이버에 남긴 리뷰를 줄여 옮겼습니다.</p>
+  <div class="rv" tabindex="0" role="group" aria-label="회원 후기, 옆으로 넘겨 보기">
+    <article><img src="rv1.jpg" alt="여럿이 팔을 뻗어 몸을 푸는 수업 뒷모습" width="720" height="576" loading="lazy"><p>혼자 하는 운동이 지루해 함께할 운동을 찾다가 등록했습니다. 처음에는 민망했지만 다 같이 발차기를 연습하며 금방 적응했고, 이제는 퇴근 후 운동하러 가는 시간이 기다려진다고 합니다.</p><b>함께할 운동을 찾던 회원</b><small>네이버 방문자 리뷰 요약</small></article>
+    <article><img src="rv2.jpg" alt="지르기를 연습하는 회원 뒷모습" width="720" height="576" loading="lazy"><p>헬스만 하다가 새로운 운동을 배우고 싶어 등록했습니다. 태권도가 처음이라 걱정했지만 실력에 맞춰 차근차근 배웠고, 두 달째인 지금은 몸이 훨씬 가벼워진 느낌이라고 합니다.</p><b>태권도가 처음이던 회원</b><small>네이버 방문자 리뷰 요약</small></article>
+    <article><img src="rv3.jpg" alt="범 도복을 입은 회원들의 뒷모습" width="720" height="576" loading="lazy"><p>나이가 들면서 체력을 기르고 호신술도 배우고 싶어 등록했습니다. 체력과 유연성에 맞춰 진도를 조절해 주어 무리하지 않고 배우고 있으며, 성인끼리 수련하는 분위기도 편하다고 합니다.</p><b>체력과 호신술을 위해 시작한 회원</b><small>네이버 방문자 리뷰 요약</small></article>
+  </div>
+  <p class="dim" style="margin-bottom:16px">사진은 수업 장면이며 리뷰를 쓴 분과 관계없습니다.</p>
   <a class="btn" href="https://m.place.naver.com/place/2049881819/review/visitor">네이버 리뷰 보기</a>
 </section>
 
@@ -156,9 +167,29 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <p class="dim">10회 3만원은 범태권도장을 처음 이용하는 분께 드리는 혜택입니다. 도복은 구매하거나 대여해야 합니다. 대여비는 하루 5천원, 한 달 4만원입니다.</p>
 </section>
 
+<section class="end way">
+  <h2>오시는 길</h2>
+  <svg class="map" viewBox="215 60 680 670" role="img" aria-label="약도. 동천공원네거리에서 대구북부초등학교 길 건너편, 보성서한타운 2차 후문상가 지하 1층입니다.">
+    <path fill="#1B1B20" d="M200 40H920V760H200z"/>
+    <path fill="#25252C" d="M362 0 617 0 583 225 562 237 333 200zM640 313 876 352 844 612 598 583 620 328z"/>
+    <path fill="#1E2C23" d="M668 0H935L889 290 640 248zM592 585 722 598 712 674 585 664z"/>
+    <path fill="#2A2A31" d="M280 480 540 505 535 550 275 522zM265 615 485 636 480 668 262 646z"/>
+    <g fill="none" stroke="#44444D"><path stroke-width="62" d="M60 187 330 235 605 275 991 341"/><path stroke-width="50" d="M643 0 612 235 595 325 552 760"/><path stroke-width="30" d="M100 672 560 706"/></g>
+    <g stroke="#8A8A94" stroke-width="13" stroke-dasharray="4 4"><path d="M567 243 561 292M655 259 648 306M594 228 634 234M582 313 623 317"/></g>
+    <g fill="#A4A4AE" font-size="22" text-anchor="middle"><text transform="translate(775 312) rotate(9.500)">팔거천동로24길</text><text x="405" y="532">202동</text><text x="372" y="651">201동</text></g>
+    <g fill="#EDEDF0" font-size="27" font-weight="700" text-anchor="middle"><text x="462" y="125">함지초등학교</text><text x="775" y="170">동천근린공원</text><text x="738" y="440">대구북부</text><text x="738" y="473">초등학교</text><text x="385" y="592">보성서한타운 2차</text></g>
+    <g fill="#A9C9B2" font-size="20" text-anchor="middle"><text x="654" y="626">들말</text><text x="654" y="650">어린이공원</text></g>
+    <g transform="translate(533 610)"><rect x="-14" y="-14" width="28" height="28" rx="7" fill="#7DB4EA"/><path d="M-8-8h16v13h-16zM-8 0h16M-5 5v3M5 5v3" fill="none" stroke="#0A0A0E" stroke-width="2.500"/></g><g transform="translate(585 688)"><rect x="-14" y="-14" width="28" height="28" rx="7" fill="#7DB4EA"/><path d="M-8-8h16v13h-16zM-8 0h16M-5 5v3M5 5v3" fill="none" stroke="#0A0A0E" stroke-width="2.500"/></g>
+    <path fill="#D0AE52" stroke="#fff" stroke-width="3" stroke-linejoin="round" d="M529 318 566 324 552 428 515 423z"/>
+    <path fill="#D0AE52" d="M484 346 512 364 484 382z"/><rect x="236" y="326" width="252" height="76" rx="15" fill="#D0AE52"/><image href="emblem.png" x="247" y="335" width="58" height="58"/><text x="394" y="375" fill="#0A0A0E" font-size="32" font-weight="900" text-anchor="middle">범태권도장</text>
+    <rect x="249" y="412" width="226" height="46" rx="9" fill="#2E2917" stroke="#D0AE52" stroke-width="3"/><text x="362" y="445" fill="#fff" font-size="27" font-weight="700" text-anchor="middle">후문상가 지하 1층</text>
+    <rect x="227" y="676" width="184" height="42" rx="8" fill="#1B1B20" stroke="#E0A03A" stroke-width="3"/><path d="M256 687 243 697 256 707M243 697H266" fill="none" stroke="#F0B95A" stroke-width="3.500"/><text x="335" y="706" fill="#F0B95A" font-size="25" font-weight="700" text-anchor="middle">칠곡운암역</text>
+  </svg>
+  <p><b>대구 북구 팔거천동로 104, 205동 <span style="color:var(--gold);white-space:nowrap">지하 1층</span></b><br><span class="dim">보성서한타운 2차 후문상가입니다. 동천공원네거리에서 대구북부초등학교 길 건너편을 보시면 됩니다. 차로 오시면 단지 안에 주차하시면 됩니다.</span></p>
+</section>
+
 <section class="end">
   <h2>예약하고 오세요</h2>
-  <p>대구 북구 팔거천동로 104, 205동<br><b style="color:var(--gold)">지하 1층</b>으로 오시면 됩니다.</p>
   <button class="btn gold" type="button" data-apply hidden>3만원으로 신청하기</button>
   <a class="btn gold" id="book" href="https://m.place.naver.com/place/2049881819/booking">네이버로 예약하기</a>
   <a class="btn" href="tel:01072862004">010-7286-2004 전화하기</a>
