@@ -7,7 +7,9 @@
 <meta name="description" content="대구 북구 성인 전문 범태권도장 칠곡관. 처음 오신 분께 10회 체험을 3만원에 안내합니다.">
 <meta property="og:title" content="10회 3만원으로 시작하세요">
 <meta property="og:description" content="성인 전문 범태권도장 칠곡관">
-<meta property="og:image" content="class.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kyd294.github.io/beom/">
+<meta property="og:image" content="https://kyd294.github.io/beom/class.jpg">
 <meta name="theme-color" content="#0A0A0E">
 <style>
 @font-face{font-family:P;src:url(p5.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -28,6 +30,8 @@ a{color:inherit;text-decoration:none}
 h1{font-weight:900;font-size:clamp(44px,14vw,70px);line-height:1.12;letter-spacing:-.045em}
 h1 b{color:var(--gold);font-weight:900;white-space:nowrap}
 .hero p{margin-top:14px;font-size:18px;line-height:1.5}
+.facts{list-style:none;padding:0;margin-top:16px;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:15.5px;font-weight:700}
+.facts li:before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;vertical-align:middle;background:var(--gold)}
 section{padding:56px 22px 0}
 h2{font-weight:900;font-size:30px;line-height:1.28;letter-spacing:-.035em;margin-bottom:20px}
 .dim{color:var(--dim);font-size:15.5px}
@@ -44,12 +48,36 @@ figcaption{position:absolute;left:0;bottom:0;right:0;padding:34px 14px 11px;font
 .tall{aspect-ratio:3/4}.wide{aspect-ratio:3/2}
 .qa{border-top:1px solid var(--line);padding:18px 0}
 .qa b{display:block;font-size:19px;font-weight:700;margin-bottom:4px}
+.steps{list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 24px 52px}
+.steps li:last-child{padding-bottom:0}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;line-height:1;color:var(--gold)}
+.steps li:not(:last-child):after{content:"";position:absolute;left:16px;top:40px;bottom:6px;width:2px;background:var(--line)}
+.steps b{display:block;font-size:19px;font-weight:700;margin-bottom:2px}
 .btn{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:10px;font-weight:700;font-size:18px;border:1px solid #fff6}
 .gold{background:var(--gold);color:#0A0A0E;border-color:var(--gold)}
 .end{padding-bottom:44px}
 .end .btn{margin-top:12px}
 .bar{position:fixed;z-index:9;left:0;right:0;bottom:0;background:#0A0A0E;border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
 .bar div{display:grid;grid-template-columns:1fr 1.8fr;gap:10px}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}
+button.btn{width:100%;font-weight:700;font-size:18px}
+button.btn:disabled{opacity:.6;cursor:default}
+dialog{width:min(100%,520px);max-width:none;max-height:92dvh;margin:auto auto 0;padding:24px 22px calc(24px + env(safe-area-inset-bottom));border:0;border-top:2px solid var(--gold);border-radius:16px 16px 0 0;background:var(--card);color:#fff;overflow:auto}
+dialog::backdrop{background:#000b}
+dialog h2{margin-bottom:6px;padding-right:48px}
+.x{position:absolute;right:10px;top:12px;width:48px;height:48px;border:0;background:none;font-size:30px;line-height:1}
+.fld{display:block;margin-top:16px;font-weight:700}
+.fld input{display:block;width:100%;height:56px;margin-top:6px;padding:0 16px;border:1px solid #6A6A76;border-radius:10px;background:var(--bg);color:#fff;font:500 18px P,sans-serif}
+.agree{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:12px}
+.agree input{flex:none;width:24px;height:24px;accent-color:var(--gold)}
+dialog details{margin-bottom:16px;color:var(--dim);font-size:15px}
+dialog summary{padding:6px 0;cursor:pointer;text-decoration:underline}
+.err{white-space:pre-line;margin-bottom:12px;color:#FF9C8F;font-weight:700}
+.err:empty{display:none}
+.trap{position:absolute;left:-9999px}
+dialog :focus-visible{outline:3px solid #fff;outline-offset:2px}
 a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(max-width:340px){dd{font-size:17px}h2{font-size:26px}}
 </style>
@@ -62,6 +90,7 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div>
     <h1><b>10회 3만원</b>으로<br>시작하세요!!</h1>
     <p>성인 전문 범태권도장 칠곡관입니다.<br>한 달 동안 10회 수련해 보세요.</p>
+    <ul class="facts"><li>80% 이상이 처음 시작</li><li>70%가 여성</li><li>입문자와 숙련자로 나눠 수업</li></ul>
   </div>
 </header>
 
@@ -82,6 +111,23 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px}
   <div class="qa"><b>운동을 해 본 적이 없어요</b>회원 80% 이상이 성인이 되어 처음 시작했습니다.</div>
   <div class="qa"><b>여자 혼자 가도 될까요?</b>회원의 70%가 여성입니다.</div>
   <div class="qa"><b>못 따라가면 어떡하죠?</b>입문자와 숙련자로 나눠 수업합니다.</div>
+  <div class="qa"><b>예전에 배웠는데 다 잊었어요</b>실력이 올라올 때까지 흰 띠를 매고 하셔도 됩니다. 노란 띠부터 다시 거치지 않습니다.</div>
+  <div class="qa"><b>매일 가야 하나요?</b>이용 기간 안에 원하는 날 오시면 됩니다.</div>
+</section>
+
+<section>
+  <h2>첫 방문은 이렇게</h2>
+  <ol class="steps">
+    <li><b>예약하기</b>네이버로 예약하거나 전화해 주세요.</li>
+    <li><b>지하 1층으로 오기</b>팔거천동로 104, 205동 <span style="white-space:nowrap">지하 1층입니다</span>.</li>
+    <li><b>도복 입고 시작하기</b>도복을 구매하거나 대여해 입문자 수업부터 시작합니다.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>다녀본 분들의 이야기</h2>
+  <p style="margin-bottom:16px">직접 다녀본 분들이 네이버에 남긴 리뷰입니다.</p>
+  <a class="btn" href="https://m.place.naver.com/place/2049881819/review/visitor">네이버 리뷰 보기</a>
 </section>
 
 <section>
@@ -108,17 +154,89 @@ a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 <section class="end">
   <h2>예약하고 오세요</h2>
   <p>대구 북구 팔거천동로 104, 205동<br><b style="color:var(--gold)">지하 1층</b>으로 오시면 됩니다.</p>
-  <a class="btn gold" href="https://m.place.naver.com/place/2049881819/home">네이버로 예약하기</a>
+  <button class="btn gold" type="button" data-apply hidden>3만원으로 신청하기</button>
+  <a class="btn gold" id="book" href="https://m.place.naver.com/place/2049881819/booking">네이버로 예약하기</a>
   <a class="btn" href="tel:01072862004">010-7286-2004 전화하기</a>
   <a class="btn" href="https://m.place.naver.com/place/2049881819/location">오시는 길 보기</a>
 </section>
 </main>
-<nav class="bar" aria-label="예약과 전화"><div><a class="btn" href="tel:01072862004">전화</a><a class="btn gold" href="https://m.place.naver.com/place/2049881819/home">3만원으로 예약하기</a></div></nav>
+<nav class="bar" aria-label="예약과 전화"><div><a class="btn" href="tel:01072862004">전화</a><a class="btn gold" id="barBook" href="https://m.place.naver.com/place/2049881819/booking">3만원으로 예약하기</a><button class="btn gold" type="button" data-apply hidden>3만원으로 신청하기</button></div></nav>
+
+<dialog id="apply" aria-labelledby="applyTitle">
+  <button class="x" type="button" aria-label="닫기">×</button>
+  <form novalidate>
+    <h2 id="applyTitle">10회 3만원 신청</h2>
+    <p class="dim">수업 시간과 오시는 길을 문자로 보내 드립니다.</p>
+    <label class="fld">이름<input name="name" autocomplete="name" maxlength="20" required></label>
+    <label class="fld">휴대폰 번호<input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="010-0000-0000" maxlength="13" required></label>
+    <label class="trap" aria-hidden="true">비워 두세요<input name="website" tabindex="-1" autocomplete="off"></label>
+    <label class="agree"><input name="agree" type="checkbox" required>개인정보 수집과 이용에 동의합니다.</label>
+    <details><summary>자세한 내용 보기</summary>
+      받는 곳: 범태권도장 칠곡관<br>
+      받는 정보: 이름, 휴대폰 번호<br>
+      쓰는 목적: 체험 안내 문자, 상담과 예약 연락<br>
+      보관 기간: 신청일부터 3개월. 그 뒤 지웁니다.<br>
+      처리를 맡기는 곳: 솔라피(문자 발송), 구글(신청 내용 보관, 해외 서버일 수 있음)<br>
+      동의하지 않으셔도 됩니다. 이때는 신청 대신 전화나 네이버 예약을 이용해 주세요.
+    </details>
+    <p class="err" role="alert"></p>
+    <button class="btn gold" type="submit">신청하고 예약하러 가기</button>
+  </form>
+  <div class="done" tabindex="-1" hidden>
+    <h2>신청됐습니다</h2>
+    <p class="msg" style="margin-bottom:20px"></p>
+    <a class="btn gold" href="https://m.place.naver.com/place/2049881819/booking">네이버 예약으로 이동</a>
+  </div>
+</dialog>
 <script>
+// 신청을 받는 구글 주소. 비어 있으면 신청 폼을 숨기고 네이버 예약 버튼만 보여 준다.
+const APPLY_URL="https://script.google.com/macros/s/AKfycbyjANKnhPu00KUr2pNlfzdt5LPyKYhG-vwp9ygzScdfwN7h842WyP3yE7T34h02p-fE/exec";
+
 // 화면에 보이는 영상만 재생한다. 움직임 줄이기를 켠 분께는 멈춘 화면을 보여 준다.
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting&&!calm?e.target.play().catch(()=>{}):e.target.pause()}),{threshold:.2});
 document.querySelectorAll("video").forEach(v=>io.observe(v));
+
+if(APPLY_URL&&window.HTMLDialogElement){
+  const dlg=document.getElementById("apply"),form=dlg.querySelector("form"),done=dlg.querySelector(".done"),err=dlg.querySelector(".err"),send=form.querySelector("[type=submit]");
+  const booking=document.getElementById("book").href;
+  let timer,busy=false;
+  document.getElementById("barBook").hidden=true;
+  document.getElementById("book").classList.remove("gold");
+  document.querySelectorAll("[data-apply]").forEach(b=>{b.hidden=false;b.onclick=()=>dlg.showModal()});
+  dlg.querySelector(".x").onclick=()=>dlg.close();
+  dlg.onclick=e=>{if(e.target===dlg&&e.clientY<dlg.getBoundingClientRect().top)dlg.close()};
+  dlg.onclose=()=>clearTimeout(timer);
+  form.phone.oninput=()=>{
+    const n=form.phone.value.replace(/\D/g,"").replace(/^82(?=10)/,"0").slice(0,11);
+    form.phone.value=n.length>7?n.slice(0,3)+"-"+n.slice(3,7)+"-"+n.slice(7):n.length>3?n.slice(0,3)+"-"+n.slice(3):n;
+  };
+  const fail=(msg,el)=>{err.textContent=msg;el&&el.focus()};
+  form.onsubmit=async e=>{
+    e.preventDefault();
+    if(busy)return;
+    err.textContent="";
+    const name=form.elements.name.value.trim(),phone=form.phone.value.replace(/\D/g,"");
+    if(!/^[가-힣A-Za-z][가-힣A-Za-z ]{0,19}$/.test(name))return fail("이름을 한글이나 영문으로 적어 주세요.",form.elements.name);
+    if(!/^010\d{8}$/.test(phone))return fail("010으로 시작하는 휴대폰 번호 11자리를 적어 주세요.",form.phone);
+    if(!form.agree.checked)return fail("개인정보 수집과 이용에 동의해 주세요.",form.agree);
+    busy=send.disabled=true;send.textContent="신청하는 중입니다";
+    const stop=new AbortController(),limit=setTimeout(()=>stop.abort(),25000);
+    try{
+      // 구글 스크립트가 받을 수 있도록 JSON을 일반 글자로 보낸다.
+      const res=await fetch(APPLY_URL,{method:"POST",body:JSON.stringify({name,phone,agree:true,website:form.website.value}),signal:stop.signal});
+      const r=await res.json();
+      if(!r.ok)throw new Error(r.error);
+      done.querySelector(".msg").textContent=(r.duplicate?"오늘 이미 신청하셨습니다.":r.sms?"안내 문자를 보내 드렸습니다.":"확인하고 연락드리겠습니다.")+" 잠시 뒤 네이버 예약 화면으로 이동합니다.";
+      form.hidden=true;done.hidden=false;done.focus();
+      if(dlg.open)timer=setTimeout(()=>location.assign(booking),3000);
+    }catch(x){
+      fail("신청을 확인하지 못했습니다.\n010-7286-2004로 전화해 주세요.");
+    }finally{
+      clearTimeout(limit);busy=send.disabled=false;send.textContent="신청하고 예약하러 가기";
+    }
+  };
+}
 </script>
 </body>
 </html>
