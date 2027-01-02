@@ -236,7 +236,9 @@ const visit={did:[0,0,0,0,0,0],depth:0,mark(i){this.did[i]=1}};
   let me=/[?&]me\b/.test(location.search);
   try{if(me)localStorage.setItem("beom_me","1");me=me||!!localStorage.getItem("beom_me")}catch{}
   if(!APPLY_URL||me||!navigator.sendBeacon||navigator.webdriver)return;
-  const id=Date.now().toString(36)+"-"+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,"0")).join("");
+  // 메타 광고 A, B로 들어온 방문은 번호 앞에 표시한다. 정해 둔 두 값만 받는다.
+  const ad=(location.search.match(/[?&]from=(meta-[ab])(?=&|$)/)||[])[1];
+  const id=(ad?ad+"-":"")+Date.now().toString(36)+"-"+Array.from(crypto.getRandomValues(new Uint8Array(10)),b=>b.toString(16).padStart(2,"0")).join("");
   const t0=Date.now();let seen=0,from=document.hidden?0:t0,last="";
   const look=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)visit.depth=Math.max(visit.depth,+e.target.dataset.n)}),{rootMargin:"0px 0px -12% 0px"});
   document.querySelectorAll("main>section:not(.end)>h2,.end>a:last-of-type").forEach((h,i)=>{h.dataset.n=i+1;look.observe(h)});
